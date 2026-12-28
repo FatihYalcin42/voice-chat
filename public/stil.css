@@ -1,0 +1,118 @@
+@font-face {
+  font-family: Overpass;
+  src: url('/schriften/overpass.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --celeste: #A5DACE;
+  --celeste-hell: #D9F0EA;
+  --tinte: #14302E;
+  --gelb: #FFD23F;
+  --rot: #C81E26;
+  --weiss: #FFFFFF;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--celeste);
+  color: var(--tinte);
+  font: 500 1.0625rem/1.5 Overpass, system-ui, sans-serif;
+}
+
+main {
+  max-width: 76rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 3.5rem) 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "kopf rechts" "telefon rechts" "fuss fuss";
+  gap: 1.5rem clamp(2rem, 6vw, 5.5rem);
+}
+
+header { grid-area: kopf; }
+.firma { margin: 0; font-weight: 700; }
+h1 { margin: .35rem 0 .6rem; font-size: clamp(2.3rem, 4.6vw, 3.9rem); line-height: 1; font-weight: 850; letter-spacing: -.03em; text-wrap: balance; }
+.einleitung { margin: 0; max-width: 54ch; }
+h2 { margin: 0; font-size: 1.25rem; line-height: 1.2; font-weight: 800; }
+
+/* Telefon: das Laufrad ist der Knopf */
+.telefon { grid-area: telefon; display: flex; flex-direction: column; align-items: center; gap: .9rem; }
+.rad { position: relative; width: min(100%, 25rem, 40vh); min-width: 15rem; aspect-ratio: 1; }
+.rad canvas { display: block; width: 100%; height: 100%; }
+#haupt {
+  position: absolute; inset: 0; margin: auto;
+  width: 32%; aspect-ratio: 1; height: auto; padding: 0;
+  border: 0; border-radius: 50%;
+  background: var(--tinte); color: var(--weiss);
+  font: inherit; font-weight: 800; font-size: 1.15rem;
+}
+#haupt.auflegen { background: var(--rot); }
+#haupt:hover { box-shadow: 0 0 0 5px var(--weiss); }
+#status { margin: 0; min-height: 1.5em; text-align: center; font-weight: 700; font-size: 1.2rem; }
+
+.meldung { max-width: 34rem; padding: .9rem 1.1rem; background: var(--weiss); border-left: 6px solid var(--rot); }
+.meldung p { margin: 0; }
+.meldung button { margin-top: .75rem; }
+
+button:not(#haupt) {
+  min-height: 2.75rem; padding: .45rem 1rem .35rem;
+  border: 2px solid var(--tinte); border-radius: 4px;
+  background: transparent; color: inherit; font: inherit; font-weight: 700;
+}
+button { cursor: pointer; }
+button:not(#haupt):hover:not(:disabled), #stumm[aria-pressed="true"] { background: var(--tinte); color: var(--weiss); }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; }
+
+.bedienung { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem; }
+.rest { min-width: 8.5rem; font-variant-numeric: tabular-nums; }
+.tippen { width: min(100%, 27rem); }
+.tippen label { font-weight: 700; }
+.tippen div { display: flex; gap: .5rem; margin-top: .2rem; }
+.tippen input { flex: 1; min-width: 0; min-height: 2.75rem; padding: .3rem .75rem; border: 2px solid var(--tinte); border-radius: 4px; background: var(--weiss); color: inherit; font: inherit; }
+
+.rechts { grid-area: rechts; display: flex; flex-direction: column; gap: 2rem; min-height: 0; }
+
+/* Anhänger, wie er in der Werkstatt am Lenker hängt */
+.karte {
+  position: relative; margin-top: 3.5rem; padding: 3.6rem 1.6rem 1.4rem;
+  background: radial-gradient(circle at 50% 1.75rem, var(--celeste) .55rem, var(--gelb) .6rem);
+}
+.karte::before {
+  content: ''; position: absolute; left: 50%; top: -6rem; height: 7.4rem; width: 2px; background: var(--tinte);
+}
+.karte h2 { padding-bottom: .6rem; border-bottom: 2px solid var(--tinte); }
+.karte p { margin: .8rem 0 0; min-height: 3em; }
+.karte dl { margin: 0; }
+.karte dl div { display: grid; grid-template-columns: 5rem 1fr; padding: .5rem 0 .35rem; border-bottom: 1px solid rgb(20 48 46 / .35); }
+.karte dl div:last-child { border-bottom: 0; }
+.karte dt { font-weight: 500; }
+.karte dd { margin: 0; font-weight: 800; overflow-wrap: anywhere; }
+
+.mitschrift { flex: 1; display: flex; flex-direction: column; min-height: 12rem; }
+.mitschrift p { margin: .5rem 0 0; }
+#verlauf { flex: 1 1 0; min-height: 12rem; margin: .75rem 0 0; padding: 0 .5rem 0 0; overflow-y: auto; list-style: none; }
+#verlauf li { width: fit-content; max-width: 90%; margin: 0 0 .65rem; padding: .55rem .85rem .4rem; background: var(--celeste-hell); border-radius: 2px 12px 12px 12px; overflow-wrap: anywhere; }
+#verlauf li.nutzer { margin-left: auto; background: var(--tinte); color: var(--weiss); border-radius: 12px 2px 12px 12px; }
+#verlauf li.system { max-width: 100%; padding-left: 0; background: none; font-size: .95rem; }
+#verlauf small { display: block; font-size: .875rem; font-weight: 700; }
+
+footer { grid-area: fuss; font-size: .9375rem; }
+footer p { margin: 0; max-width: 78ch; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 52rem) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "kopf" "telefon" "rechts" "fuss"; padding-top: 1.25rem; }
+  .rad { width: min(80vw, 21rem); }
+  .karte { margin-top: 1rem; }
+  .karte::before { top: -1.5rem; height: 2.9rem; }
+  #verlauf { flex: none; max-height: 24rem; min-height: 0; }
+}

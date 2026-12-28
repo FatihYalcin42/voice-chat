@@ -1,0 +1,23 @@
+{
+  "name": "voice-chat-empfang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sprach-Chat im Browser: KI-Empfang einer erfundenen Fahrradwerkstatt mit Gemini Live",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/start.mjs",
+    "test": "node --test --test-timeout=20000 tests/*.test.mjs",
+    "test:browser": "node --test --test-timeout=40000 tests/browser/*.test.mjs",
+    "test:live": "node --env-file=.env tests/live/gespraech.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

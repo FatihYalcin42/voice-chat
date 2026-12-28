@@ -1,0 +1,38 @@
+{
+  "name": "Beispielrad Fahrradwerkstatt",
+  "hinweis": "Frei erfundene Firma für ein Portfolio-Projekt",
+  "adresse": "Musterweg 12, Beispielstadt",
+  "oeffnungszeiten": {
+    "Montag": null,
+    "Dienstag": ["09:00", "18:00"],
+    "Mittwoch": ["09:00", "18:00"],
+    "Donnerstag": ["09:00", "18:00"],
+    "Freitag": ["09:00", "18:00"],
+    "Samstag": ["10:00", "14:00"],
+    "Sonntag": null
+  },
+  "leistungen": [
+    { "name": "Inspektion klein", "preis": "49 Euro", "dauer": "1 Werktag", "umfang": "Bremsen und Schaltung einstellen, Schrauben und Luftdruck prüfen" },
+    { "name": "Inspektion groß", "preis": "99 Euro", "dauer": "2 Werktage", "umfang": "wie die kleine Inspektion, dazu Reinigung, Lager prüfen und Laufräder zentrieren" },
+    { "name": "Platten reparieren", "preis": "19 Euro inklusive Schlauch", "dauer": "am selben Tag", "umfang": "Schlauch wechseln und Reifen prüfen" },
+    { "name": "Bremsbeläge wechseln", "preis": "25 Euro pro Rad inklusive Beläge", "dauer": "am selben Tag", "umfang": "Beläge wechseln und Bremse einstellen" },
+    { "name": "E-Bike-Diagnose", "preis": "39 Euro", "dauer": "1 Werktag", "umfang": "Fehlerspeicher auslesen, Akku und Motor prüfen" }
+  ],
+  "fragen": [
+    { "frage": "Kann ich ohne Termin kommen?", "antwort": "Bei einem Platten ja. Für alles andere bitte einen Termin vereinbaren." },
+    { "frage": "Gibt es Leihräder?", "antwort": "Ja, zwei Leihräder für 10 Euro am Tag, solange der Vorrat reicht." },
+    { "frage": "Wie kann ich bezahlen?", "antwort": "Bar oder mit Karte bei der Abholung." },
+    { "frage": "Repariert ihr E-Bikes?", "antwort": "Ja, aber Akkus werden nicht geöffnet und nicht repariert." },
+    { "frage": "Verkauft ihr Fahrräder?", "antwort": "Nein, nur Reparatur und Zubehör." }
+  ],
+  "terminzeiten": ["09:00", "10:00", "11:00", "13:00", "14:00", "16:00"],
+  "belegt": {
+    "Dienstag": ["09:00", "10:00", "14:00"],
+    "Mittwoch": ["11:00"],
+    "Donnerstag": ["09:00", "13:00", "16:00"],
+    "Freitag": ["10:00", "11:00", "14:00", "16:00"],
+    "Samstag": ["10:00"]
+  },
+  "geschlosseneTage": ["01-01", "05-01", "10-03", "12-24", "12-25", "12-26", "12-31"],
+  "maxTageVoraus": 60
+}

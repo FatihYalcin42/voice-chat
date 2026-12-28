@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beispielrad: Sprich mit dem KI-Empfang</title>
+  <meta name="description" content="Portfolio-Projekt: Sprach-Chat mit dem KI-Empfang einer erfundenen Fahrradwerkstatt.">
+  <link rel="icon" href="/symbol.svg" type="image/svg+xml">
+  <link rel="preload" href="/schriften/overpass.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/stil.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="firma">Beispielrad Fahrradwerkstatt</p>
+      <h1>Ruf in der Werkstatt an.</h1>
+      <p class="einleitung">Am Empfang antwortet eine KI. Frag sie nach Preisen und Öffnungszeiten oder lass dir einen Termin geben. Du kannst ihr jederzeit ins Wort fallen.</p>
+    </header>
+
+    <section class="telefon" aria-label="Gespräch">
+      <div class="rad">
+        <canvas id="rad" aria-hidden="true"></canvas>
+        <button id="haupt" type="button">Anrufen</button>
+      </div>
+      <p id="status" role="status">Der Browser fragt gleich nach deinem Mikrofon.</p>
+      <div id="meldung" class="meldung" role="alert" hidden>
+        <p id="meldung-text"></p>
+        <button id="ohne-mikrofon" type="button" hidden>Ohne Mikrofon weitermachen</button>
+      </div>
+      <div id="bedienung" class="bedienung" hidden>
+        <button id="stumm" type="button" aria-pressed="false">Mikrofon aus</button>
+        <button id="stopp" type="button" disabled>Antwort stoppen</button>
+        <span id="rest" class="rest"></span>
+      </div>
+      <form id="tippen" class="tippen" hidden>
+        <label for="eingabe">Lieber schreiben</label>
+        <div>
+          <input id="eingabe" maxlength="300" autocomplete="off" enterkeyhint="send">
+          <button type="submit">Senden</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="rechts">
+      <section class="karte" aria-labelledby="karte-titel" aria-live="polite">
+        <h2 id="karte-titel">Reparaturkarte</h2>
+        <p id="karte-leer">Noch leer. Sag zum Beispiel: „Ich brauche am Freitag eine Inspektion.“</p>
+        <dl id="karte-daten" hidden>
+          <div><dt>Name</dt><dd id="k-name"></dd></div>
+          <div><dt>Arbeit</dt><dd id="k-anliegen"></dd></div>
+          <div><dt>Tag</dt><dd id="k-tag"></dd></div>
+          <div><dt>Uhrzeit</dt><dd id="k-uhrzeit"></dd></div>
+        </dl>
+      </section>
+
+      <section class="mitschrift" aria-labelledby="mitschrift-titel">
+        <h2 id="mitschrift-titel">Mitschrift</h2>
+        <p id="mitschrift-leer">Hier steht gleich, was ihr sagt.</p>
+        <ol id="verlauf" tabindex="0" aria-labelledby="mitschrift-titel" hidden></ol>
+      </section>
+    </div>
+
+    <footer>
+      <p>Portfolio-Projekt. Die Werkstatt ist erfunden, Termine werden nicht gespeichert. Dein Ton und Text gehen zur Verarbeitung an Google Gemini. Nenne deshalb keine echten Namen oder privaten Angaben.</p>
+    </footer>
+  </main>
+  <noscript><p class="meldung">Für das Gespräch muss JavaScript eingeschaltet sein.</p></noscript>
+</body>
+</html>
